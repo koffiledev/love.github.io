@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veux-tu être ma Valentine ?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0a0f 0%, #2d1b2e 30%, #1a0a0f 100%);
+      background-attachment: fixed;
+      font-family: 'Raleway', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+      padding: 1rem;
+    }
+    .hearts-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .heart {
+      position: absolute;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      opacity: 0.15;
+      animation: float 8s ease-in-out infinite;
+    }
+    .heart:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 80%; top: 30%; animation-delay: 1s; }
+    .heart:nth-child(3) { left: 50%; top: 10%; animation-delay: 2s; }
+    .heart:nth-child(4) { left: 20%; top: 70%; animation-delay: 0.5s; }
+    .heart:nth-child(5) { left: 70%; top: 80%; animation-delay: 1.5s; }
+    .heart:nth-child(6) { left: 30%; top: 50%; animation-delay: 2.5s; }
+    .heart:nth-child(7) { left: 90%; top: 50%; animation-delay: 0.8s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.1); }
+    }
+    .container {
+      text-align: center;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      z-index: 1;
+      max-width: 420px;
+      width: 100%;
+    }
+    .photo-briand {
+      width: clamp(110px, 28vw, 140px);
+      height: clamp(110px, 28vw, 140px);
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 107, 157, 0.6);
+      box-shadow: 0 8px 32px rgba(232, 67, 147, 0.3);
+      margin-bottom: 1rem;
+    }
+    .qui-demande {
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      color: #ffb8d0;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    h1 {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: clamp(1.25rem, 4vw, 2rem);
+      background: linear-gradient(90deg, #ff6b9d, #c44569, #ff6b9d);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+    .buttons {
+      display: flex;
+      gap: clamp(1rem, 3vw, 1.5rem);
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: clamp(1.25rem, 4vw, 2rem);
+      transition: gap 0.35s ease;
+    }
+    .btn {
+      padding: clamp(0.75rem, 2.5vw, 1rem) clamp(1.25rem, 4vw, 2rem);
+      border: none;
+      border-radius: 50px;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, #e84393, #fd79a8);
+      color: white;
+      box-shadow: 0 4px 20px rgba(232, 67, 147, 0.4);
+      min-width: min(120px, 40vw);
+      transition: padding 0.35s ease, font-size 0.35s ease, min-width 0.35s ease, box-shadow 0.3s ease;
+    }
+    .btn-yes:hover {
+      box-shadow: 0 6px 28px rgba(232, 67, 147, 0.5);
+    }
+    .btn-no {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffb8d0;
+      border: 2px solid rgba(255, 184, 208, 0.5);
+    }
+    .btn-no:hover {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 480px) {
+      body { padding: 0.75rem; }
+      .container { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg">
+    <span class="heart">❤️</span>
+    <span class="heart">💕</span>
+    <span class="heart">❤️</span>
+    <span class="heart">💗</span>
+    <span class="heart">❤️</span>
+    <span class="heart">💕</span>
+    <span class="heart">💗</span>
+  </div>
+  <div class="container">
+    <img class="photo-briand" src="3.jpg" alt="Briand">
+    <p class="qui-demande">Briand te demande :</p>
+    <h1>Veux-tu être ma Valentine ?</h1>
+    <div class="buttons">
+      <button class="btn btn-yes" id="btnYes">Oui</button>
+      <button class="btn btn-no" id="btnNo">Non</button>
+    </div>
+  </div>
+  <script>
+    var btnYes = document.getElementById('btnYes');
+    var btnNo = document.getElementById('btnNo');
+    var tailleOui = 1;
+    var paddingBase = 16;
+    var fontSizeBase = 19.2;
+    var minWidthBase = 120;
+    btnNo.addEventListener('click', function() {
+      tailleOui += 0.25;
+      var p = Math.round(paddingBase * tailleOui);
+      var fs = (fontSizeBase * tailleOui / 16).toFixed(2);
+      var mw = Math.round(minWidthBase * tailleOui);
+      btnYes.style.padding = p + 'px ' + (p * 2) + 'px';
+      btnYes.style.fontSize = fs + 'rem';
+      btnYes.style.minWidth = mw + 'px';
+    });
+    btnYes.addEventListener('click', function() {
+      window.location.href = 'felicitations.html';
+    });
+  </script>
+</body>
+</html>

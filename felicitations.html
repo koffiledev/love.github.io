@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Félicitations !</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0a0f 0%, #2d1b2e 40%, #1a0a0f 100%);
+      background-attachment: fixed;
+      font-family: 'Raleway', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+      padding: 1rem;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: clamp(1.25rem, 4vw, 2rem);
+      opacity: 0.2;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .heart:nth-child(1) { left: 5%; top: 15%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 85%; top: 20%; animation-delay: 0.5s; }
+    .heart:nth-child(3) { left: 45%; top: 5%; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 15%; top: 75%; animation-delay: 0.3s; }
+    .heart:nth-child(5) { left: 75%; top: 85%; animation-delay: 0.8s; }
+    .heart:nth-child(6) { left: 25%; top: 45%; animation-delay: 1.2s; }
+    .heart:nth-child(7) { left: 95%; top: 55%; animation-delay: 0.2s; }
+    .heart:nth-child(8) { left: 55%; top: 90%; animation-delay: 0.6s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      50% { transform: translateY(-20px) scale(1.12) rotate(5deg); }
+    }
+
+    .container {
+      text-align: center;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      z-index: 1;
+      animation: cardReveal 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      max-width: 520px;
+      width: 100%;
+      background: rgba(45, 27, 46, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 107, 157, 0.2);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 0 60px rgba(232, 67, 147, 0.08);
+    }
+
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.88) translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .photos-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(1rem, 3vw, 1.5rem);
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .photo-wrap {
+      animation: photoIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+
+    .photo-wrap:nth-child(1) { animation-delay: 0.15s; }
+    .photo-wrap:nth-child(2) { animation-delay: 0.3s; }
+
+    @keyframes photoIn {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .photo-felicitations {
+      width: clamp(140px, 38vw, 220px);
+      height: clamp(140px, 38vw, 220px);
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 107, 157, 0.5);
+      box-shadow:
+        0 8px 24px rgba(232, 67, 147, 0.25),
+        0 0 0 0 rgba(232, 67, 147, 0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+    }
+
+    .photo-wrap:hover .photo-felicitations {
+      transform: scale(1.08);
+      box-shadow:
+        0 12px 36px rgba(232, 67, 147, 0.35),
+        0 0 0 8px rgba(232, 67, 147, 0.15);
+      border-color: rgba(255, 107, 157, 0.8);
+    }
+
+    .big-heart {
+      font-size: clamp(3rem, 10vw, 5rem);
+      margin-bottom: 0.75rem;
+      animation: pulse 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(232, 67, 147, 0.4));
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    h1 {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(1.75rem, 5.5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(120deg, #ff6b9d 0%, #fd79a8 50%, #ff8fab 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titleShine 4s ease-in-out infinite;
+    }
+
+    @keyframes titleShine {
+      0%, 100% { background-position: 0% center; filter: brightness(1); }
+      50% { background-position: 100% center; filter: brightness(1.1); }
+    }
+
+    p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: #ffb8d0;
+      max-width: 100%;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .redirect-msg {
+      margin-top: 1.5rem;
+      font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+      opacity: 0.9;
+      padding: 0.6rem 1rem;
+      background: rgba(232, 67, 147, 0.12);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 107, 157, 0.2);
+      display: inline-block;
+      animation: countdownPulse 2s ease-in-out infinite;
+    }
+
+    #countdown {
+      font-weight: 700;
+      color: #fd79a8;
+    }
+
+    @keyframes countdownPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(253, 121, 168, 0.2); }
+      50% { box-shadow: 0 0 0 6px rgba(253, 121, 168, 0.05); }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0.75rem; }
+      .container { padding: 1.25rem; border-radius: 20px; }
+      .photos-row { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg">
+    <span class="heart">❤️</span>
+    <span class="heart">💕</span>
+    <span class="heart">💗</span>
+    <span class="heart">❤️</span>
+    <span class="heart">💕</span>
+    <span class="heart">💗</span>
+    <span class="heart">❤️</span>
+    <span class="heart">💕</span>
+  </div>
+
+  <div class="container">
+    <div class="photos-row">
+      <div class="photo-wrap">
+        <img class="photo-felicitations" src="1.jpeg" alt="Nous">
+      </div>
+      <div class="photo-wrap">
+        <img class="photo-felicitations" src="2.jpeg" alt="Nous deux">
+      </div>
+    </div>
+    <div class="big-heart">💕</div>
+    <h1>Félicitations !</h1>
+    <p>Tu as dit oui ! Merci d'avoir accepté d'être ma Valentine. Je suis tellement heureux. Joyeuse Saint-Valentin à nous deux, avec tout mon cœur. — Briand</p>
+    <p class="redirect-msg">Tu seras redirigée vers WhatsApp dans <span id="countdown">5</span> secondes pour confirmer à Briand…</p>
+  </div>
+  <script>
+    (function() {
+      var sec = 10;
+      var el = document.getElementById('countdown');
+      var t = setInterval(function() {
+        sec--;
+        if (el) el.textContent = sec > 0 ? sec : '0';
+        if (sec <= 0) {
+          clearInterval(t);
+          var msg = "Briand, ma réponse est oui. J'accepte d'être ta Valentine. Merci pour ce moment, mon cœur bat plus fort. ❤";
+          var url = 'https://wa.me/22892801422?text=' + encodeURIComponent(msg);
+          window.location.href = url;
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
